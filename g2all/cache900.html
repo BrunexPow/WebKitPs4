@@ -1,37 +1,63 @@
 <!DOCTYPE html>
 <html manifest="900.manifest">
 <head>
-<title>PS4 7.00 - 13.00 FW GoldHEN Host by BrunexPow</title>
+<title>PS4 9.00 FW GoldHEN Host by BrunexPow</title>
 <link rel="stylesheet" href="../style.css">
 <style>
 body{background:url('../wallpapers/gta63.jpg') center/cover no-repeat #050510;}
 .bg-base,.grid-lines{display:none;}
+.cache-progress{width:80%;max-width:500px;margin:30px auto;position:relative;}
+.cache-bar{width:100%;height:30px;background:rgba(255,255,255,0.1);border-radius:15px;overflow:hidden;border:1px solid rgba(0,240,255,0.3);}
+.cache-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--neon-blue),var(--neon-purple));border-radius:15px;transition:width 0.3s ease;position:relative;}
+.cache-fill::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);animation:cacheShine 1.5s infinite;}
+@keyframes cacheShine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+#msgs{font-family:'Orbitron',sans-serif;font-size:clamp(14px,3vw,20px);color:var(--neon-blue);text-align:center;margin-top:15px;letter-spacing:1px;}
+.error-msg{color:#ff4444 !important;}
 </style>
 </head>
 <body>
 <script>
 history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
-function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
-function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
+
+var fill=document.getElementById('cache-fill');
+var msgs=document.getElementById('msgs');
+
+function DLProgress(e){
+    var Percent=Math.round(e.loaded/e.total*100);
+    msgs.innerHTML="Instalando Cache Offline: "+Percent+"%";
+    fill.style.width=Percent+"%";
+}
+function DisplayCacheProgress(){
+    fill.style.width="100%";
+    msgs.innerHTML="Cache Instalado com Sucesso ✓";
+    setTimeout(function(){msgs.innerHTML="Agora Feche e Reabra o Seu Navegador ...";},1500);
+}
+function DisplayCacheError(){
+    msgs.innerHTML="Erro ao Instalar Cache! - Limpe os Cookies e Tente Novamente ...";
+    msgs.classList.add('error-msg');
+    fill.style.background="linear-gradient(90deg,#ff4444,#ff0000)";
+}
+
 window.applicationCache.addEventListener("progress",DLProgress,false);
 window.applicationCache.oncached=function(e){DisplayCacheProgress();};
 window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+window.applicationCache.onerror=function(e){DisplayCacheError();};
 </script>
 
 <div class="payload-wrap">
     <div class="hdr">
         <h1>GOLDHEN HOST</h1>
-        <div class="sub">PS4 7.00 - 13.00 FW</div>
+        <div class="sub">PS4 9.00 FW</div>
         <div class="hdr-line"></div>
     </div>
 
     <div class="cache-progress">
-        <div id="msgs">Starting Cache Installation...</div>
+        <div class="cache-bar"><div class="cache-fill" id="cache-fill"></div></div>
+        <div id="msgs">Iniciando Instalação do Cache...</div>
     </div>
 
     <div class="ftr">
-        <p>Special Thanks to: <a href="https://twitter.com/_AlAzif">@_AlAzif</a> ChendoChap <a href="https://x.com/Kameleonre_">@Kameleonre_</a> SiSTR0 Abc</p>
+        <p>Agradecimentos Especiais: <a href="https://twitter.com/_AlAzif">@_AlAzif</a> ChendoChap <a href="https://x.com/Kameleonre_">@Kameleonre_</a> SiSTR0 Abc</p>
     </div>
 </div>
 
