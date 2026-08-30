@@ -1,4 +1,4 @@
-# PS4 Exploit Host by GamerHack
+# PS4 Exploit Host by GamerHack & BrunexPow
 
 **Firmwares:** `5.05` `6.72` `7.00` `7.02` `7.50` `7.55` `8.00` `8.50` `8.52` `9.00` `9.03` `9.50` `9.60` `10.00` `10.50` `11.00` `11.02` `11.50` `12.00` `12.02` `12.50` `13.00`
 
@@ -28,7 +28,7 @@
 - Offline cache support
 
 ## Credits
-
+- [@BrunexPow](https://twitter.com/BrunexPow)
 - [@GamerHack93](https://twitter.com/GamerHack93)
 - [@_AlAzif](https://twitter.com/_AlAzif)
 - ChendoChap
