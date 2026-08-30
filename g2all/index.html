@@ -3,17 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PS4 7.00 - 13.00 FW GoldHEN Host by GamerHack</title>
+<title>PS4 7.00 - 13.00 FW GoldHEN Host by BrunexPow</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
-
 *{margin:0;padding:0;box-sizing:border-box;}
 
 :root{
     --neon-blue:#00f0ff;
     --neon-purple:#b400ff;
     --neon-pink:#ff00e5;
-    --glass-bg:rgba(10,10,30,0.6);
+    --glass-bg:rgba(10,10,30,0.75);
     --glass-border:rgba(255,255,255,0.08);
 }
 
@@ -29,11 +27,8 @@ body{
 
 .bg-base{
     position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;
-    background:linear-gradient(135deg,#050510,#0a0a2e,#15052a,#050510);
-    background-size:400% 400%;
-    animation:gradShift 15s ease infinite;
+    background:#050510;
 }
-@keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
 #wp-layer{
     position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:1;
@@ -41,33 +36,27 @@ body{
     opacity:0;transition:opacity 1.5s ease;
 }
 #wp-layer.show{opacity:1;}
-#wp-layer video{
+#wp-layer video,
+#wp-layer img{
     position:absolute;top:50%;left:50%;
     min-width:100%;min-height:100%;
     width:100vw;height:100vh;
     transform:translate(-50%,-50%);
     object-fit:cover;
-    transition:opacity 0.5s ease;
 }
-#wp-layer.dimmed video{opacity:0.12 !important;}
-
-#p-canvas{
-    position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:2;
-    pointer-events:none;transition:opacity 0.8s ease;
-}
+#wp-layer.dimmed video,
+#wp-layer.dimmed img{opacity:0.12 !important;}
 
 .grid-fx{
     position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:3;
     background-image:
-        linear-gradient(rgba(0,240,255,0.025) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(0,240,255,0.025) 1px,transparent 1px);
+        linear-gradient(rgba(0,240,255,0.02) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,240,255,0.02) 1px,transparent 1px);
     background-size:50px 50px;pointer-events:none;
-    transition:opacity 0.8s ease;
 }
 
-body.wp-active #p-canvas{opacity:0;}
-body.wp-active .grid-fx{opacity:0;}
-body.wp-active .bg-base{opacity:0;}
+body.wp-active .grid-fx{display:none;}
+body.wp-active .bg-base{display:none;}
 
 #wp-transition{
     position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:5;
@@ -81,30 +70,28 @@ body.wp-active .bg-base{opacity:0;}
 }
 .wp-float-btn{
     width:50px;height:50px;
-    background:rgba(10,10,30,0.7);backdrop-filter:blur(15px);
+    background:rgba(10,10,30,0.85);
     border:1px solid rgba(0,240,255,0.3);border-radius:50%;
     cursor:pointer;display:flex;align-items:center;justify-content:center;
     transition:all 0.3s ease;
 }
-.wp-float-btn:hover{border-color:var(--neon-blue);box-shadow:0 0 25px rgba(0,240,255,0.4);transform:scale(1.1);}
+.wp-float-btn:hover{border-color:var(--neon-blue);box-shadow:0 0 20px rgba(0,240,255,0.3);transform:scale(1.1);}
 .wp-float-btn:active{transform:scale(0.95);}
 .wp-float-btn svg{width:22px;height:22px;fill:none;stroke:var(--neon-blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 
 .wp-modal-overlay{
     position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:200;
-    background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);
+    background:rgba(0,0,0,0.8);
     display:none;align-items:center;justify-content:center;padding:20px;
 }
 .wp-modal-overlay.open{display:flex;}
 
 .wp-modal{
     width:100%;max-width:650px;max-height:85vh;
-    background:rgba(10,10,30,0.9);backdrop-filter:blur(30px);
+    background:rgba(10,10,30,0.95);
     border:1px solid rgba(0,240,255,0.2);border-radius:20px;
     overflow:hidden;display:flex;flex-direction:column;
-    animation:modalIn .3s ease;
 }
-@keyframes modalIn{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 
 .wp-modal-header{
     display:flex;align-items:center;justify-content:space-between;
@@ -129,12 +116,12 @@ body.wp-active .bg-base{opacity:0;}
     border:2px solid rgba(255,255,255,0.08);overflow:hidden;
     cursor:pointer;transition:all .3s ease;
 }
-.wp-modal-item video{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
-.wp-modal-item:hover video{transform:scale(1.1);}
+.wp-modal-item video,
+.wp-modal-item img{width:100%;height:100%;object-fit:cover;}
 .wp-modal-item:hover{border-color:var(--neon-blue);box-shadow:0 0 20px rgba(0,240,255,0.3);}
 .wp-modal-item.selected{border-color:var(--neon-green);box-shadow:0 0 25px rgba(0,255,136,0.4);}
 .wp-modal-item.selected::after{
-    content:'✓';position:absolute;top:6px;right:6px;
+    content:'\2713';position:absolute;top:6px;right:6px;
     width:22px;height:22px;background:var(--neon-green);color:#000;
     border-radius:50%;display:flex;align-items:center;justify-content:center;
     font-size:13px;font-weight:bold;z-index:2;
@@ -153,17 +140,13 @@ body.wp-active .bg-base{opacity:0;}
     align-items:center;justify-content:center;
     text-align:center;padding:30px;
 }
-.hdr{margin-bottom:20px;animation:fadeD .8s ease both;}
-@keyframes fadeD{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+.hdr{margin-bottom:20px;}
 .hdr h1{
     font-family:'Orbitron',sans-serif;
     font-size:clamp(24px,5vw,40px);font-weight:900;
-    background:linear-gradient(90deg,var(--neon-blue),var(--neon-purple),var(--neon-pink),var(--neon-blue));
-    background-size:300% auto;
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    animation:glowT 4s linear infinite;letter-spacing:3px;
+    color:var(--neon-blue);
+    letter-spacing:3px;
 }
-@keyframes glowT{0%{background-position:0% center}100%{background-position:300% center}}
 .hdr .sub{
     font-size:clamp(12px,2.5vw,15px);
     color:rgba(255,255,255,0.4);
@@ -174,54 +157,33 @@ body.wp-active .bg-base{opacity:0;}
     background:linear-gradient(90deg,transparent,var(--neon-blue),var(--neon-purple),transparent);
 }
 .card{
-
     background:var(--glass-bg);
-    backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
     border:1px solid var(--glass-border);
     border-radius:20px;padding:30px;
     position:relative;overflow:hidden;
-    animation:cardIn .7s ease both;
 }
-@keyframes cardIn{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
 #msgs{
     font-family:'Orbitron',sans-serif;
     font-size:clamp(18px,4vw,28px);font-weight:700;
     color:var(--neon-blue);
-    text-shadow:0 0 30px rgba(0,240,255,0.5);
-    animation:pulse 2s ease infinite;
 }
-@keyframes pulse{0%,100%{opacity:1;text-shadow:0 0 30px rgba(0,240,255,0.5)}50%{opacity:.7;text-shadow:0 0 50px rgba(0,240,255,0.8)}}
 .ftr{
-    margin-top:20px;animation:cardIn .7s ease .3s both;
+    margin-top:20px;
     background:var(--glass-bg);
-    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
     border:1px solid var(--glass-border);
     border-radius:16px;padding:18px 24px;
     width:100%;max-width:650px;
 }
 .ftr p{font-size:13px;color:rgba(255,255,255,0.35);line-height:1.8;}
-.ftr a{color:var(--neon-pink);text-decoration:none;transition:all .3s;}
-.ftr a:hover{text-shadow:0 0 12px rgba(255,0,229,0.6);}
+.ftr a{color:var(--neon-pink);text-decoration:none;}
 
-::-webkit-scrollbar{width:5px;}
-::-webkit-scrollbar-track{background:transparent;}
-::-webkit-scrollbar-thumb{background:var(--neon-purple);border-radius:3px;}
-
-@media(max-width:700px){
-    .wp-float-btns{bottom:15px;right:15px;}
-    .wp-float-btn{width:44px;height:44px;}
-    .wp-modal-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;}
-    .lang-btns{top:12px;left:12px;}
-}
-
-/* Language Selector */
 .lang-btns{
     position:fixed;top:20px;left:20px;z-index:100;
     display:flex;gap:6px;
 }
 .lang-btn{
     width:38px;height:38px;
-    background:rgba(10,10,30,0.7);backdrop-filter:blur(15px);
+    background:rgba(10,10,30,0.85);
     border:1px solid rgba(255,255,255,0.1);border-radius:50%;
     cursor:pointer;font-size:12px;font-weight:700;
     font-family:'Orbitron',sans-serif;
@@ -234,6 +196,13 @@ body.wp-active .bg-base{opacity:0;}
     opacity:1;border-color:var(--neon-blue);
     box-shadow:0 0 15px rgba(0,240,255,0.3);
 }
+
+@media(max-width:700px){
+    .wp-float-btns{bottom:15px;right:15px;}
+    .wp-float-btn{width:44px;height:44px;}
+    .wp-modal-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;}
+    .lang-btns{top:12px;left:12px;}
+}
 </style>
 </head>
 <body>
@@ -241,7 +210,6 @@ body.wp-active .bg-base{opacity:0;}
 <div class="bg-base"></div>
 <div id="wp-layer"></div>
 <div id="wp-transition"></div>
-<canvas id="p-canvas"></canvas>
 <div class="grid-fx"></div>
 
 <div class="lang-btns">
@@ -363,29 +331,64 @@ document.querySelectorAll('.lang-btn').forEach(function(b) {
 var WP_KEY = 'ps4_wp_file';
 var WP_BASE = '../wallpapers/';
 var wpList = [
-    { file:'zelda.mp4', name:'Zelda' },
-    { file:'gta-vi.3840x2160.mp4', name:'GTA VI' },
-    { file:'spidermansunset.mp4', name:'Spider-Man' },
-    { file:'a2fda941cf_gta-vi-lucia-jason-relaxing.mp4', name:'GTA Lucia' },
-    { file:'a06a16738e_call-of-duty-ghost-operator.mp4', name:'COD Ghost' },
-    { file:'7d520487dc_bmw-m4-f82-rainy-night-live-wallpaper-wallsflow-com.mp4', name:'BMW Night' },
-    { file:'377ccadfa3_minecraft-sakura-lake-retreat-live-wallpaper-wallsflow-com.mp4', name:'Minecraft' },
-    { file:'1237b113b4_ragnaroks-frozen-paths-wallpaper-wallsflow-com.mp4', name:'Ragnarok' },
-    { file:'fb41bef03e_web-slinger-hero-live-wallpaper-wallsflow-com.mp4', name:'Web Slinger' },
-    { file:'yi-xuan.mp4', name:'Yi Xuan' },
-    { file:'', name:'No Wallpaper' }
+    { file:'zelda.mp4', name:'Zelda', type:'video' },
+    { file:'gta-vi.3840x2160.mp4', name:'GTA VI', type:'video' },
+    { file:'spidermansunset.mp4', name:'Spider-Man', type:'video' },
+    { file:'7d520487dc_bmw-m4-f82-rainy-night-live-wallpaper-wallsflow-com.mp4', name:'BMW Night', type:'video' },
+    { file:'1237b113b4_ragnaroks-frozen-paths-wallpaper-wallsflow-com.mp4', name:'Ragnarok', type:'video' },
+    { file:'fb41bef03e_web-slinger-hero-live-wallpaper-wallsflow-com.mp4', name:'Web Slinger', type:'video' },
+    { file:'yi-xuan.mp4', name:'Yi Xuan', type:'video' },
+    { name:'Gta 6 Jason e Lucia',      file:'gta61.jpg',    type:'img' },
+    { name:'Gta 6 Jason e Lucia 2',   file:'gta62.jpg', type:'img' },
+    { name:'Gta 6 Jason e Lucia 3',   file:'gta63.jpg', type:'img' },
+    { file:'mountains.jpg', name:'Mountains', type:'img' },
+    { file:'cyber.jpg', name:'Cyber', type:'img' },
+    { file:'space.jpg', name:'Deep Space', type:'img' },
+    { file:'', name:'No Wallpaper', type:'none' }
 ];
-var currentFile = localStorage.getItem(WP_KEY) || '';
+var currentFile = localStorage.getItem(WP_KEY) || 'gta63.jpg';
+
+function findWp(file) {
+    for (var i = 0; i < wpList.length; i++) {
+        if (wpList[i].file === file) return wpList[i];
+    }
+    return null;
+}
+
+function createWpElement(url, type) {
+    if (type === 'video') {
+        var vid = document.createElement('video');
+        vid.src = url; vid.muted = true; vid.loop = true;
+        vid.autoplay = true; vid.playsInline = true;
+        return vid;
+    } else {
+        var img = document.createElement('img');
+        img.src = url;
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+        return img;
+    }
+}
+
+function createWpThumb(url, type) {
+    if (type === 'video') {
+        var vid = document.createElement('video');
+        vid.src = url; vid.muted = true; vid.loop = true;
+        vid.preload = 'metadata';
+        return vid;
+    } else {
+        var img = document.createElement('img');
+        img.src = url; img.loading = 'lazy';
+        return img;
+    }
+}
 
 function applyWallpaper() {
     var el = document.getElementById('wp-layer');
     el.innerHTML = '';
-    if (currentFile) {
-        var vid = document.createElement('video');
-        vid.src = WP_BASE + currentFile;
-        vid.muted = true; vid.loop = true;
-        vid.autoplay = true; vid.playsInline = true;
-        el.appendChild(vid);
+    var wp = findWp(currentFile);
+    if (wp) {
+        var url = WP_BASE + wp.file;
+        el.appendChild(createWpElement(url, wp.type));
         el.classList.add('show');
         document.body.classList.add('wp-active');
     } else {
@@ -434,11 +437,7 @@ function buildModalGrid() {
         var div = document.createElement('div');
         div.className = 'wp-modal-item' + (currentFile === wp.file ? ' selected' : '');
         if (wp.file) {
-            var vid = document.createElement('video');
-            vid.src = WP_BASE + wp.file;
-            vid.muted = true; vid.loop = true; vid.autoplay = true;
-            vid.playsInline = true; vid.preload = 'metadata';
-            div.appendChild(vid);
+            div.appendChild(createWpThumb(WP_BASE + wp.file, wp.type));
         } else {
             div.style.background = '#111';
             div.style.display = 'flex';
@@ -534,32 +533,6 @@ if (!isPS4) {
     }
 }
 // ========== END JAILBREAK LOGIC ==========
-
-// ========== PARTICLES ==========
-(function(){
-    var c=document.getElementById('p-canvas');
-    var ctx=c.getContext('2d');
-    var w,h,pts=[];
-    function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;}
-    resize();window.addEventListener('resize',resize);
-    function Pt(){this.x=Math.random()*w;this.y=Math.random()*h;this.vx=(Math.random()-0.5)*0.35;this.vy=(Math.random()-0.5)*0.35;this.r=Math.random()*1.8+0.4;this.a=Math.random()*0.4+0.1;}
-    for(var i=0;i<50;i++)pts.push(new Pt());
-    function draw(){
-        ctx.clearRect(0,0,w,h);
-        for(var i=0;i<pts.length;i++){
-            var p=pts[i];p.x+=p.vx;p.y+=p.vy;
-            if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
-            ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-            ctx.fillStyle='rgba(0,240,255,'+p.a+')';ctx.fill();
-            for(var j=i+1;j<pts.length;j++){
-                var dx=p.x-pts[j].x,dy=p.y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
-                if(d<100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle='rgba(0,240,255,'+(0.06*(1-d/100))+')';ctx.lineWidth=0.4;ctx.stroke();}
-            }
-        }
-        requestAnimationFrame(draw);
-    }
-    draw();
-})();
 </script>
 </body>
 </html>

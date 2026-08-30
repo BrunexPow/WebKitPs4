@@ -1,9 +1,22 @@
 <html>
 <link rel="stylesheet" href="../style.css">
 <body>
-<h1 style="margin-top: 17px;">Loading Payload... Please Wait !!!</h1>
-<hr><br><br><br><br><br><br><br><br><br><br><br><h1 style="font-size:30px;">This will take a time between 20 and 40 seconds ...</h1>
-<div style="opacity: 0">
+
+<div class="bg-base"></div>
+<div class="grid-lines"></div>
+
+<div class="payload-wrap">
+    <div class="hdr">
+        <h1>PS4 9.00 FW</h1>
+        <div class="sub">Web-Activator</div>
+        <div class="hdr-line"></div>
+    </div>
+
+    <div class="loading-msg" style="margin-top:40px">Loading Payload... Please Wait</div>
+    <div style="color:rgba(255,255,255,0.4);text-align:center;margin-top:15px;font-size:14px;">This will take between 20 and 40 seconds</div>
+</div>
+
+<div style="opacity:0">
 <p><i>Italic text</i></p>
 <table>
 <tr>
@@ -40,5 +53,6 @@ eval.call(window, loadScript('netcat.js')
 document.getElementById('q').innerHTML = 'Some other text';
 }, 50);
 </script>
+
 </body>
 </html>

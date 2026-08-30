@@ -6,12 +6,30 @@
 <script src="exploit.js"></script>
 </head>
 <body onload="setTimeout(exploit, 50);">
-<h1>PS4 Restore Host for 5.05 FW</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading Payload... Please Wait</h1>
-<h1 style="margin-top: 105px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>Leeful<a href="https://twitter.com/SpecterDev" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@SpecterDev</a>SiSTR0<a href="https://twitter.com/Prb29327239" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Prb29327239</a></h1>
+
+<div class="bg-base"></div>
+<div class="grid-lines"></div>
+
+<div class="payload-wrap">
+    <div class="hdr">
+        <h1>PS4 5.05 FW</h1>
+        <div class="sub">Restore Host</div>
+        <div class="hdr-line"></div>
+    </div>
+
+    <div id="msgs" class="loading-msg">Loading Payload... Please Wait</div>
+
+    <div class="ftr">
+        <p>Designed by: <a href="https://twitter.com/GamerHack93">@GamerHack93</a> A special thanks to all the devs on the scene.</p>
+    </div>
+</div>
+
 <script>
+function allset(){
+msgs.innerHTML = LoadedMSG
+msgs.className = 'loaded-msg'
+}
+
 function allset(){
 msgs.innerHTML = LoadedMSG
 }
@@ -59,5 +77,6 @@ memoryEater.style.left = "-99999px";
 document.body.appendChild(memoryEater);
 })();
 </script>
+
 </body>
 </html>

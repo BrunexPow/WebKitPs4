@@ -1,16 +1,20 @@
 <html>
-<style>
-html {
-background-image: url('../../img.jpg');
-background-position: center;
-background-size: cover;
-background-attachment: fixed;
-background-repeat:no-repeat;
-background-color: #24272b;
-color:white;
-}
-</style>
+<link rel="stylesheet" href="../../style.css">
 <body onload="go()">
+
+<div class="bg-base"></div>
+<div class="grid-lines"></div>
+
+<div class="payload-wrap">
+    <div class="hdr">
+        <h1>PS4 7.02 FW</h1>
+        <div class="sub">Web-Activator</div>
+        <div class="hdr-line"></div>
+    </div>
+
+    <div class="loading-msg" style="margin-top:40px">Loading Payload... Please Wait</div>
+</div>
+
 <script>
 function print(){}
 
@@ -37,13 +41,14 @@ window.midExploit = function()
 window.postExploit = function()
 {
     history.pushState({}, '', '.');
-    setTimeout(function() //update the screen one last time...
+    setTimeout(function()
     {
         eval.call(window, scriptCode);
         done();
     }, 100);
 };
 </script>
+
 <script src="utils.js"></script>
 <script src="int64.js"></script>
 <script src="ps4.js"></script>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
 <title>PS4 5.05 FW GoldHEN Host by GamerHack</title>
@@ -9,14 +9,28 @@
 <script>
 if (window.applicationCache.status=='0'){window.location.replace("cache.html");}
 </script>
-<h1>PS4 5.05 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b18.10... Please Wait</h1>
-<h1 style="margin-top: 105px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>Leeful<a href="https://twitter.com/SpecterDev" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@SpecterDev</a>SiSTR0<a href="https://twitter.com/Prb29327239" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Prb29327239</a></h1>
+
+<div class="bg-base"></div>
+<div class="grid-lines"></div>
+
+<div class="payload-wrap">
+    <div class="hdr">
+        <h1>PS4 5.05 FW</h1>
+        <div class="sub">GoldHEN Host by GamerHack | BrunexPow</div>
+        <div class="hdr-line"></div>
+    </div>
+
+    <div id="msgs" class="loading-msg">Loading GoldHEN v2.4b18.10... Please Wait</div>
+
+    <div class="ftr">
+        <p>Special Thanks to: <a href="https://twitter.com/_AlAzif">@_AlAzif</a> Leeful <a href="https://twitter.com/SpecterDev">@SpecterDev</a> SiSTR0 <a href="https://twitter.com/Prb29327239">@Prb29327239</a></p>
+    </div>
+</div>
+
 <script>
 function allset(){
 msgs.innerHTML = LoadedMSG
+msgs.className = 'loaded-msg'
 }
 
 function load_payload(){
@@ -49,7 +63,7 @@ req1.send();
 }
 
 function success(){
-LoadedMSG = "GoldHEN v2.4b18.10 Loaded ✔";
+LoadedMSG = "GoldHEN v2.4b18.10 Loaded âœ”";
 PLfile = "goldhen_2.4b18.10.bin";
 load_payload();
 }
@@ -62,5 +76,7 @@ memoryEater.style.left = "-99999px";
 document.body.appendChild(memoryEater);
 })();
 </script>
+
+
 </body>
 </html>

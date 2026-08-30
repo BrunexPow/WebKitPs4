@@ -1,27 +1,28 @@
+<!DOCTYPE html>
 <html>
-<style>
-html {
-background-image: url('../../img.jpg');
-background-position: center;
-background-size: cover;
-background-attachment: fixed;
-background-repeat: no-repeat;
-background-color: #24272b;
-color: white;
-overflow: hidden;
-}
-h1 {
-font-size: 25px;
-margin-top: 17px;
-text-align: center;
-text-shadow: 0.1em 0.1em 0.2em black;
-}
-#div1 {
-height: 519px;
-}
-</style>
+<head>
+<title>PS4 Restore Host for 7.5x FW</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
 <body onload="go()">
-<div id="log_area"></div>
+
+<div class="bg-base"></div>
+<div class="grid-lines"></div>
+
+<div class="payload-wrap">
+    <div class="hdr">
+        <h1>PS4 7.5x FW</h1>
+        <div class="sub">Restore Host</div>
+        <div class="hdr-line"></div>
+    </div>
+
+    <div id="log_area"></div>
+
+    <div class="ftr">
+        <p>Designed by: <a href="https://twitter.com/GamerHack93">@GamerHack93</a> A special thanks to all the devs on the scene.</p>
+    </div>
+</div>
+
 <script>
 var jailbreak_start_date, jailbreak_last_date, jailbreak_attempts, hours, minutes, seconds,
 logLevel = parseInt(localStorage.getItem("jailbreak_log_level"));
@@ -104,7 +105,6 @@ function done() {
       alert("Jailbreak failed! Reboot your PS4 and try again.");
     }
 </script>
-<hr>
 <script src="utils.js"></script>
 <script src="int64.js"></script>
 <script src="ps4.js"></script>
@@ -114,5 +114,6 @@ function done() {
 <select id="select1">
 <option value="value1">Value1</option>
 </select>
+
 </body>
 </html>

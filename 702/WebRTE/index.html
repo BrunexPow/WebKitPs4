@@ -1,34 +1,34 @@
 <html>
-<style>
-html {
-background-image: url('../../img.jpg');
-background-position: center;
-background-size: cover;
-background-attachment: fixed;
-background-repeat: no-repeat;
-background-color: #24272b;
-color: white;
-overflow: hidden;
-}
-#div1 {
-height: 588px;
-}
-</style>
-	<head>
-		<script src="utils.js"></script>
-		<script src="int64.js"></script>
-		<script src="rop.js"></script>
-		<script src="webrte.js"></script>
-		<script src="userland.js"></script>
-		<script src="ps4.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<head>
+    <script src="utils.js"></script>
+    <script src="int64.js"></script>
+    <script src="rop.js"></script>
+    <script src="webrte.js"></script>
+    <script src="userland.js"></script>
+    <script src="ps4.js"></script>
+</head>
+<body onload="go()">
 
-	</head>
-	<body onload="go()">
-		<button id="input1" onfocus="handle2()"></button>
-		<button id="input2"></button>
-		<button id="input3" onfocus="handle2()"></button>
-		<select id="select1">
-			<option value="value1">Value1</option>
-		</select>
-	</body>
+<div class="bg-base"></div>
+<div class="grid-lines"></div>
+
+<div class="payload-wrap">
+    <div class="hdr">
+        <h1>PS4 7.02 FW</h1>
+        <div class="sub">WebRTE</div>
+        <div class="hdr-line"></div>
+    </div>
+
+    <div class="loading-msg" style="margin-top:40px">Loading... Please Wait</div>
+</div>
+
+
+<button id="input1" onfocus="handle2()"></button>
+<button id="input2"></button>
+<button id="input3" onfocus="handle2()"></button>
+<select id="select1">
+    <option value="value1">Value1</option>
+</select>
+</body>
 </html>

@@ -9,12 +9,30 @@
 <script src="webkit.js"></script>
 </head>
 <body onload="setTimeout(poc, 50);">
-<h1>PS4 Restore Host for 9.00 FW</h1>
-<hr>
-<br>
-<h1 id="msgs" style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading Payload... Please Wait</h1>
-<h1 style="margin-top: 43px;">Designed by:<a href="https://twitter.com/GamerHack93" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@GamerHack93</a>A special thanks to all the devs on the scene.</h1>
+
+<div class="bg-base"></div>
+<div class="grid-lines"></div>
+
+<div class="payload-wrap">
+    <div class="hdr">
+        <h1>PS4 9.00 FW</h1>
+        <div class="sub">Restore Host</div>
+        <div class="hdr-line"></div>
+    </div>
+
+    <div id="msgs" class="loading-msg">Loading Payload... Please Wait</div>
+
+    <div class="ftr">
+        <p>Designed by: <a href="https://twitter.com/GamerHack93">@GamerHack93</a> A special thanks to all the devs on the scene.</p>
+    </div>
+</div>
+
 <script>
+function allset(){
+msgs.innerHTML = LoadedMSG
+msgs.className = 'loaded-msg'
+}
+
 function allset(){
 msgs.innerHTML = LoadedMSG
 }
@@ -48,5 +66,6 @@ PLfile = "payload.bin";
 setTimeout(load_poc, 500);
 }
 </script>
+
 </body>
 </html>

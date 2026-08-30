@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PS4 Exploit Host by GamerHack</title>
+<title>PS4 Exploit Host by GamerHack | BrunexPow</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,6 @@
 <div class="bg-base"></div>
 <div id="wallpaper-layer"></div>
 <div id="wp-transition"></div>
-<canvas id="particles-canvas"></canvas>
 <div class="grid-lines"></div>
 
 <div class="lang-btns">
@@ -111,7 +110,7 @@
         </div>
 
         <div class="ftr">
-            <p>Designed by: <a href="https://twitter.com/GamerHack93">@GamerHack93</a><br>
+            <p>Designed by: <a href="https://twitter.com/BrunexPow">@BrunexPow</a><br>
             Special thanks to all the devs on the scene.</p>
         </div>
     </div>
@@ -147,7 +146,7 @@ var currentLang = localStorage.getItem(LANG_KEY) || 'pt';
 var i18n = {
     pt: {
         title: 'PS4 EXPLOIT HOST',
-        sub: 'por GamerHack',
+        sub: 'por GamerHack | BrunexPow',
         selectFw: 'Selecione seu Firmware',
         wallpaper: 'Wallpaper',
         restore: 'Restaurar Host',
@@ -161,7 +160,7 @@ var i18n = {
     },
     en: {
         title: 'PS4 EXPLOIT HOST',
-        sub: 'by GamerHack',
+        sub: 'by GamerHack | BrunexPow',
         selectFw: 'Select Your Firmware',
         wallpaper: 'Wallpaper',
         restore: 'Restore Host',
@@ -175,7 +174,7 @@ var i18n = {
     },
     es: {
         title: 'PS4 EXPLOIT HOST',
-        sub: 'por GamerHack',
+        sub: 'por GamerHack | BrunexPow',
         selectFw: 'Seleccione su Firmware',
         wallpaper: 'Wallpaper',
         restore: 'Restaurar Host',
@@ -237,22 +236,58 @@ var WP_KEY = 'ps4_wp_file';
 var WP_BASE = 'wallpapers/';
 
 var wpList = [
-    { id:'zelda',     name:'Zelda',       file:'zelda.mp4' },
-    { id:'gta',       name:'GTA VI',      file:'gta-vi.3840x2160.mp4' },
-    { id:'spiderman', name:'Spider-Man',  file:'spidermansunset.mp4' },
-    { id:'gta2',      name:'GTA Lucia',   file:'a2fda941cf_gta-vi-lucia-jason-relaxing.mp4' },
-    { id:'cod',       name:'COD Ghost',   file:'a06a16738e_call-of-duty-ghost-operator.mp4' },
-    { id:'bmw',       name:'BMW Night',   file:'7d520487dc_bmw-m4-f82-rainy-night-live-wallpaper-wallsflow-com.mp4' },
-    { id:'minecraft', name:'Minecraft',   file:'377ccadfa3_minecraft-sakura-lake-retreat-live-wallpaper-wallsflow-com.mp4' },
-    { id:'ragnarok',  name:'Ragnarok',    file:'1237b113b4_ragnaroks-frozen-paths-wallpaper-wallsflow-com.mp4' },
-    { id:'slinger',   name:'Web Slinger', file:'fb41bef03e_web-slinger-hero-live-wallpaper-wallsflow-com.mp4' },
-    { id:'yixuan',    name:'Yi Xuan',     file:'yi-xuan.mp4' },
-    { id:'none',      name:'No Wallpaper', file:'' }
+    { name:'Zelda',       file:'zelda.mp4',     type:'video' },
+    { name:'GTA VI',      file:'gta-vi.3840x2160.mp4', type:'video' },
+    { name:'Spider-Man',  file:'spidermansunset.mp4',  type:'video' },
+    { name:'BMW Night',   file:'7d520487dc_bmw-m4-f82-rainy-night-live-wallpaper-wallsflow-com.mp4', type:'video' },
+    { name:'Ragnarok',    file:'1237b113b4_ragnaroks-frozen-paths-wallpaper-wallsflow-com.mp4', type:'video' },
+    { name:'Web Slinger', file:'fb41bef03e_web-slinger-hero-live-wallpaper-wallsflow-com.mp4', type:'video' },
+    { name:'Yi Xuan',     file:'yi-xuan.mp4',   type:'video' },
+    { name:'Gta 6 Jason e Lucia',      file:'gta61.jpg',    type:'img' },
+    { name:'Gta 6 Jason e Lucia 2',   file:'gta62.jpg', type:'img' },
+    { name:'Gta 6 Jason e Lucia 3',   file:'gta63.jpg', type:'img' },
+    { name:'Cyber',       file:'cyber.jpg',     type:'img' },
+    { name:'Deep Space',  file:'space.jpg',     type:'img' },
+    { name:'None',        file:'',              type:'none' }
 ];
 
 var currentFile = localStorage.getItem(WP_KEY) || '';
 
 function getWpUrl(file) { return file ? WP_BASE + file : ''; }
+
+function findWp(file) {
+    for (var i = 0; i < wpList.length; i++) {
+        if (wpList[i].file === file) return wpList[i];
+    }
+    return null;
+}
+
+function createWpElement(url, type) {
+    if (type === 'video') {
+        var vid = document.createElement('video');
+        vid.src = url; vid.muted = true; vid.loop = true;
+        vid.autoplay = true; vid.playsInline = true;
+        return vid;
+    } else {
+        var img = document.createElement('img');
+        img.src = url;
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+        return img;
+    }
+}
+
+function createWpThumb(url, type) {
+    if (type === 'video') {
+        var vid = document.createElement('video');
+        vid.src = url; vid.muted = true; vid.loop = true;
+        vid.preload = 'metadata';
+        return vid;
+    } else {
+        var img = document.createElement('img');
+        img.src = url; img.loading = 'lazy';
+        return img;
+    }
+}
 
 function buildWpGrid() {
     var grid = document.getElementById('wp-grid');
@@ -263,14 +298,7 @@ function buildWpGrid() {
         div.className = 'wp-item' + (currentFile === wp.file ? ' picked' : '');
 
         if (wp.file) {
-            var vid = document.createElement('video');
-            vid.src = url;
-            vid.muted = true;
-            vid.loop = true;
-            vid.autoplay = true;
-            vid.playsInline = true;
-            vid.preload = 'metadata';
-            div.appendChild(vid);
+            div.appendChild(createWpThumb(url, wp.type));
         } else {
             div.style.background = '#111';
             div.style.display = 'flex';
@@ -305,12 +333,10 @@ function setWallpaper(file) {
 function applyWallpaper() {
     var el = document.getElementById('wallpaper-layer');
     el.innerHTML = '';
-    var url = getWpUrl(currentFile);
-    if (url) {
-        var vid = document.createElement('video');
-        vid.src = url;
-        vid.muted = true; vid.loop = true; vid.autoplay = true; vid.playsInline = true;
-        el.appendChild(vid);
+    var wp = findWp(currentFile);
+    if (wp) {
+        var url = getWpUrl(wp.file);
+        el.appendChild(createWpElement(url, wp.type));
         el.classList.add('show');
     } else {
         el.classList.remove('show');
@@ -349,11 +375,7 @@ function buildModalGrid() {
         var div = document.createElement('div');
         div.className = 'wp-modal-item' + (currentFile === wp.file ? ' selected' : '');
         if (wp.file) {
-            var vid = document.createElement('video');
-            vid.src = WP_BASE + wp.file;
-            vid.muted = true; vid.loop = true; vid.autoplay = true;
-            vid.playsInline = true; vid.preload = 'metadata';
-            div.appendChild(vid);
+            div.appendChild(createWpThumb(WP_BASE + wp.file, wp.type));
         } else {
             div.style.background = '#111';
             div.style.display = 'flex';
@@ -380,55 +402,7 @@ document.getElementById('wp-modal').addEventListener('click', function(e) {
 buildWpGrid();
 applyWallpaper();
 updateWpState();
-
-// ========== PARTICLES ==========
-(function() {
-    var c = document.getElementById('particles-canvas');
-    var ctx = c.getContext('2d');
-    var w, h, pts = [];
-
-    function resize() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
-    resize();
-    window.addEventListener('resize', resize);
-
-    function Pt() {
-        this.x = Math.random() * w;
-        this.y = Math.random() * h;
-        this.vx = (Math.random() - 0.5) * 0.35;
-        this.vy = (Math.random() - 0.5) * 0.35;
-        this.r = Math.random() * 1.8 + 0.4;
-        this.a = Math.random() * 0.4 + 0.1;
-    }
-    for (var i = 0; i < 70; i++) pts.push(new Pt());
-
-    function draw() {
-        ctx.clearRect(0, 0, w, h);
-        for (var i = 0; i < pts.length; i++) {
-            var p = pts[i];
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
-            if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(0,240,255,' + p.a + ')';
-            ctx.fill();
-            for (var j = i + 1; j < pts.length; j++) {
-                var dx = p.x - pts[j].x, dy = p.y - pts[j].y;
-                var d = Math.sqrt(dx * dx + dy * dy);
-                if (d < 100) {
-                    ctx.beginPath();
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(pts[j].x, pts[j].y);
-                    ctx.strokeStyle = 'rgba(0,240,255,' + (0.06 * (1 - d / 100)) + ')';
-                    ctx.lineWidth = 0.4;
-                    ctx.stroke();
-                }
-            }
-        }
-        requestAnimationFrame(draw);
-    }
-    draw();
-})();
 </script>
+
 </body>
 </html>
