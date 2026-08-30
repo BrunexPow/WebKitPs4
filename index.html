@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS4 Exploit Host by GamerHack</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-base"></div>
+<div id="wallpaper-layer"></div>
+<div id="wp-transition"></div>
+<canvas id="particles-canvas"></canvas>
+<div class="grid-lines"></div>
+
+<div class="lang-btns">
+    <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+</div>
+
+<div class="wp-float-btns">
+    <button class="wp-float-btn" title="Choose Wallpaper" onclick="openWpModal()">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    </button>
+    <button class="wp-float-btn" title="Next Wallpaper" onclick="cycleWallpaper()">
+        <svg viewBox="0 0 24 24"><path d="M4 4v5h5"/><path d="M20 20v-5h-5"/><path d="M4 9A9 9 0 0 1 20.5 9"/><path d="M20 15A9 9 0 0 1 3.5 15"/></svg>
+    </button>
+</div>
+
+<!-- WALLPAPER MODAL -->
+<div class="wp-modal-overlay" id="wp-modal">
+    <div class="wp-modal">
+        <div class="wp-modal-header">
+            <h2>CHOOSE WALLPAPER</h2>
+            <button class="wp-modal-close" onclick="closeWpModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="wp-modal-body">
+            <div class="wp-modal-grid" id="wp-modal-grid"></div>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+
+    <!-- MENU -->
+    <div id="menu-section">
+        <div class="hdr">
+            <h1>PS4 EXPLOIT HOST</h1>
+            <div class="sub">by GamerHack</div>
+            <div class="hdr-line"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Select Your Firmware</div>
+            <div class="fw-grid">
+                <a href="505goldhen/index.html" class="fw-btn">
+                    <span class="tag">Firmware</span>
+                    <span class="ver">5.05 GoldHEN</span>
+                </a>
+                <a href="505/index.html" class="fw-btn">
+                    <span class="tag">Firmware</span>
+                    <span class="ver">5.05 v2.5</span>
+                </a>
+                <a href="672goldhen/index.html" class="fw-btn">
+                    <span class="tag">Firmware</span>
+                    <span class="ver">6.72 GoldHEN</span>
+                </a>
+                <a href="672/index.html" class="fw-btn">
+                    <span class="tag">Firmware</span>
+                    <span class="ver">6.72 v3.0</span>
+                </a>
+                <a href="702/index.html" class="fw-btn">
+                    <span class="tag">Firmware</span>
+                    <span class="ver">7.02 v1.4</span>
+                </a>
+                <a href="75x/index.html" class="fw-btn">
+                    <span class="tag">Firmware</span>
+                    <span class="ver">7.50 - 7.55</span>
+                </a>
+                <a href="g2all/index.html" class="fw-btn featured">
+                    <span class="tag">Universal</span>
+                    <span class="ver">7.00 - 13.00</span>
+                </a>
+                <a href="900goldhen/index.html" class="fw-btn">
+                    <span class="tag">Firmware</span>
+                    <span class="ver">9.00 GoldHEN</span>
+                </a>
+                <a href="900v2/index.html" class="fw-btn">
+                    <span class="tag">Firmware</span>
+                    <span class="ver">9.00 v2.8 Manual</span>
+                </a>
+                <a href="900v3/index.html" class="fw-btn">
+                    <span class="tag">Firmware</span>
+                    <span class="ver">9.00 v3.0 Auto</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Wallpaper</div>
+            <div class="wp-grid" id="wp-grid"></div>
+        </div>
+
+        <div class="btn-row">
+            <a href="restore/index.html" class="btn-full">Restore Host</a>
+            <button class="btn-full" onclick="showCrypto()">Donations (Crypto)</button>
+        </div>
+
+        <div class="ftr">
+            <p>Designed by: <a href="https://twitter.com/GamerHack93">@GamerHack93</a><br>
+            Special thanks to all the devs on the scene.</p>
+        </div>
+    </div>
+
+    <!-- CRYPTO -->
+    <div id="crypto">
+        <div class="hdr">
+            <h1>DONATE</h1>
+            <div class="hdr-line"></div>
+        </div>
+        <div class="panel">
+            <div class="panel-title">Bitcoin (BTC)</div>
+            <img src="btc.jpg" width="150" height="150" class="crypto-img">
+            <div class="crypto-addr">bc1q6cnsykmvem6zgw8wag3ygee0jkhtxj6rkp2nrm</div>
+        </div>
+        <div class="panel">
+            <div class="panel-title">Ethereum (ETH)</div>
+            <img src="eth.jpg" width="150" height="150" class="crypto-img">
+            <div class="crypto-addr">0x7Ae1825ddE196925dB8B7832F436cA0eAeaF932c</div>
+        </div>
+        <div class="btn-row">
+            <button class="btn-full" onclick="hideCrypto()">Return</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// ========== LANGUAGE SYSTEM ==========
+var LANG_KEY = 'ps4_lang';
+var currentLang = localStorage.getItem(LANG_KEY) || 'pt';
+
+var i18n = {
+    pt: {
+        title: 'PS4 EXPLOIT HOST',
+        sub: 'por GamerHack',
+        selectFw: 'Selecione seu Firmware',
+        wallpaper: 'Wallpaper',
+        restore: 'Restaurar Host',
+        donate: 'Doações (Crypto)',
+        designed: 'Desenvolvido por:',
+        thanks: 'Agradecimentos especiais a todos os devs da cena.',
+        wpTitle: 'ESCOLHER WALLPAPER',
+        wpNone: 'Sem Wallpaper',
+        donateTitle: 'DOAR',
+        returnBtn: 'Voltar'
+    },
+    en: {
+        title: 'PS4 EXPLOIT HOST',
+        sub: 'by GamerHack',
+        selectFw: 'Select Your Firmware',
+        wallpaper: 'Wallpaper',
+        restore: 'Restore Host',
+        donate: 'Donations (Crypto)',
+        designed: 'Designed by:',
+        thanks: 'Special thanks to all the devs on the scene.',
+        wpTitle: 'CHOOSE WALLPAPER',
+        wpNone: 'No Wallpaper',
+        donateTitle: 'DONATE',
+        returnBtn: 'Return'
+    },
+    es: {
+        title: 'PS4 EXPLOIT HOST',
+        sub: 'por GamerHack',
+        selectFw: 'Seleccione su Firmware',
+        wallpaper: 'Wallpaper',
+        restore: 'Restaurar Host',
+        donate: 'Donaciones (Crypto)',
+        designed: 'Diseñado por:',
+        thanks: 'Agradecimientos especiales a todos los devs de la escena.',
+        wpTitle: 'ELEGIR WALLPAPER',
+        wpNone: 'Sin Wallpaper',
+        donateTitle: 'DONAR',
+        returnBtn: 'Volver'
+    }
+};
+
+function t(key) { return i18n[currentLang][key] || i18n['en'][key] || key; }
+
+function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    applyLang();
+    document.querySelectorAll('.lang-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+}
+
+function applyLang() {
+    var e;
+    e = document.querySelector('.hdr .sub'); if(e) e.textContent = t('sub');
+    e = document.querySelector('.panel-title'); if(e) e.textContent = t('selectFw');
+    e = document.querySelectorAll('.panel-title')[1]; if(e) e.textContent = t('wallpaper');
+    e = document.querySelector('.ftr p'); if(e) e.innerHTML = t('designed') + ' <a href="https://twitter.com/GamerHack93">@GamerHack93</a><br>' + t('thanks');
+    e = document.querySelector('.wp-modal-header h2'); if(e) e.textContent = t('wpTitle');
+    var btns = document.querySelectorAll('.btn-full');
+    if(btns[0]) btns[0].textContent = t('restore');
+    if(btns[1]) btns[1].textContent = t('donate');
+    var retBtn = document.querySelector('#crypto .btn-full');
+    if(retBtn) retBtn.textContent = t('returnBtn');
+    var dh = document.querySelector('#crypto .hdr h1');
+    if(dh) dh.textContent = t('donateTitle');
+    buildWpGrid();
+    buildModalGrid();
+}
+
+document.querySelectorAll('.lang-btn').forEach(function(b) {
+    b.classList.toggle('active', b.getAttribute('data-lang') === currentLang);
+});
+
+// ========== NAVIGATION ==========
+function showCrypto() {
+    document.getElementById('menu-section').style.display = 'none';
+    document.getElementById('crypto').classList.add('show');
+}
+function hideCrypto() {
+    document.getElementById('menu-section').style.display = '';
+    document.getElementById('crypto').classList.remove('show');
+}
+
+// ========== WALLPAPER SYSTEM ==========
+var WP_KEY = 'ps4_wp_file';
+var WP_BASE = 'wallpapers/';
+
+var wpList = [
+    { id:'zelda',     name:'Zelda',       file:'zelda.mp4' },
+    { id:'gta',       name:'GTA VI',      file:'gta-vi.3840x2160.mp4' },
+    { id:'spiderman', name:'Spider-Man',  file:'spidermansunset.mp4' },
+    { id:'gta2',      name:'GTA Lucia',   file:'a2fda941cf_gta-vi-lucia-jason-relaxing.mp4' },
+    { id:'cod',       name:'COD Ghost',   file:'a06a16738e_call-of-duty-ghost-operator.mp4' },
+    { id:'bmw',       name:'BMW Night',   file:'7d520487dc_bmw-m4-f82-rainy-night-live-wallpaper-wallsflow-com.mp4' },
+    { id:'minecraft', name:'Minecraft',   file:'377ccadfa3_minecraft-sakura-lake-retreat-live-wallpaper-wallsflow-com.mp4' },
+    { id:'ragnarok',  name:'Ragnarok',    file:'1237b113b4_ragnaroks-frozen-paths-wallpaper-wallsflow-com.mp4' },
+    { id:'slinger',   name:'Web Slinger', file:'fb41bef03e_web-slinger-hero-live-wallpaper-wallsflow-com.mp4' },
+    { id:'yixuan',    name:'Yi Xuan',     file:'yi-xuan.mp4' },
+    { id:'none',      name:'No Wallpaper', file:'' }
+];
+
+var currentFile = localStorage.getItem(WP_KEY) || '';
+
+function getWpUrl(file) { return file ? WP_BASE + file : ''; }
+
+function buildWpGrid() {
+    var grid = document.getElementById('wp-grid');
+    grid.innerHTML = '';
+    wpList.forEach(function(wp) {
+        var url = getWpUrl(wp.file);
+        var div = document.createElement('div');
+        div.className = 'wp-item' + (currentFile === wp.file ? ' picked' : '');
+
+        if (wp.file) {
+            var vid = document.createElement('video');
+            vid.src = url;
+            vid.muted = true;
+            vid.loop = true;
+            vid.autoplay = true;
+            vid.playsInline = true;
+            vid.preload = 'metadata';
+            div.appendChild(vid);
+        } else {
+            div.style.background = '#111';
+            div.style.display = 'flex';
+            div.style.alignItems = 'center';
+            div.style.justifyContent = 'center';
+            div.innerHTML = '<span style="color:#555;font-size:12px">' + t('wpNone') + '</span>';
+        }
+
+        var label = document.createElement('div');
+        label.className = 'wp-name';
+        label.textContent = wp.name;
+        div.appendChild(label);
+
+        div.onclick = function() { setWallpaper(wp.file); };
+        grid.appendChild(div);
+    });
+}
+
+function setWallpaper(file) {
+    var transition = document.getElementById('wp-transition');
+    transition.classList.add('flash');
+    setTimeout(function() {
+        currentFile = file;
+        localStorage.setItem(WP_KEY, file);
+        applyWallpaper();
+        updateWpState();
+        buildWpGrid();
+        setTimeout(function() { transition.classList.remove('flash'); }, 100);
+    }, 400);
+}
+
+function applyWallpaper() {
+    var el = document.getElementById('wallpaper-layer');
+    el.innerHTML = '';
+    var url = getWpUrl(currentFile);
+    if (url) {
+        var vid = document.createElement('video');
+        vid.src = url;
+        vid.muted = true; vid.loop = true; vid.autoplay = true; vid.playsInline = true;
+        el.appendChild(vid);
+        el.classList.add('show');
+    } else {
+        el.classList.remove('show');
+    }
+}
+
+function updateWpState() {
+    document.body.classList.toggle('wp-active', !!currentFile);
+}
+
+function cycleWallpaper() {
+    var videos = wpList.filter(function(w) { return w.file; });
+    var idx = -1;
+    for (var i = 0; i < videos.length; i++) {
+        if (videos[i].file === currentFile) { idx = i; break; }
+    }
+    setWallpaper(videos[(idx + 1) % videos.length].file);
+}
+
+// ========== WP MODAL ==========
+function openWpModal() {
+    document.getElementById('wp-modal').classList.add('open');
+    document.getElementById('wallpaper-layer').classList.add('dimmed');
+    buildModalGrid();
+}
+
+function closeWpModal() {
+    document.getElementById('wp-modal').classList.remove('open');
+    document.getElementById('wallpaper-layer').classList.remove('dimmed');
+}
+
+function buildModalGrid() {
+    var grid = document.getElementById('wp-modal-grid');
+    grid.innerHTML = '';
+    wpList.forEach(function(wp) {
+        var div = document.createElement('div');
+        div.className = 'wp-modal-item' + (currentFile === wp.file ? ' selected' : '');
+        if (wp.file) {
+            var vid = document.createElement('video');
+            vid.src = WP_BASE + wp.file;
+            vid.muted = true; vid.loop = true; vid.autoplay = true;
+            vid.playsInline = true; vid.preload = 'metadata';
+            div.appendChild(vid);
+        } else {
+            div.style.background = '#111';
+            div.style.display = 'flex';
+            div.style.alignItems = 'center';
+            div.style.justifyContent = 'center';
+            div.innerHTML = '<span style="color:#555;font-size:12px">' + t('wpNone') + '</span>';
+        }
+        var label = document.createElement('div');
+        label.className = 'wp-modal-name';
+        label.textContent = wp.name;
+        div.appendChild(label);
+        div.onclick = function() {
+            setWallpaper(wp.file);
+            buildModalGrid();
+        };
+        grid.appendChild(div);
+    });
+}
+
+document.getElementById('wp-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeWpModal();
+});
+
+buildWpGrid();
+applyWallpaper();
+updateWpState();
+
+// ========== PARTICLES ==========
+(function() {
+    var c = document.getElementById('particles-canvas');
+    var ctx = c.getContext('2d');
+    var w, h, pts = [];
+
+    function resize() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function Pt() {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+        this.vx = (Math.random() - 0.5) * 0.35;
+        this.vy = (Math.random() - 0.5) * 0.35;
+        this.r = Math.random() * 1.8 + 0.4;
+        this.a = Math.random() * 0.4 + 0.1;
+    }
+    for (var i = 0; i < 70; i++) pts.push(new Pt());
+
+    function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < pts.length; i++) {
+            var p = pts[i];
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+            if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0,240,255,' + p.a + ')';
+            ctx.fill();
+            for (var j = i + 1; j < pts.length; j++) {
+                var dx = p.x - pts[j].x, dy = p.y - pts[j].y;
+                var d = Math.sqrt(dx * dx + dy * dy);
+                if (d < 100) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(pts[j].x, pts[j].y);
+                    ctx.strokeStyle = 'rgba(0,240,255,' + (0.06 * (1 - d / 100)) + ')';
+                    ctx.lineWidth = 0.4;
+                    ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(draw);
+    }
+    draw();
+})();
+</script>
+</body>
+</html>

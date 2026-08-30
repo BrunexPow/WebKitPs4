@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS4 7.00 - 13.00 FW GoldHEN Host by GamerHack</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+    --neon-blue:#00f0ff;
+    --neon-purple:#b400ff;
+    --neon-pink:#ff00e5;
+    --glass-bg:rgba(10,10,30,0.6);
+    --glass-border:rgba(255,255,255,0.08);
+}
+
+html{width:100%;height:100%;overflow:hidden;}
+body{
+    width:100%;height:100%;
+    font-family:'Rajdhani',sans-serif;
+    color:#fff;background:#050510;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+}
+
+.bg-base{
+    position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;
+    background:linear-gradient(135deg,#050510,#0a0a2e,#15052a,#050510);
+    background-size:400% 400%;
+    animation:gradShift 15s ease infinite;
+}
+@keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+#wp-layer{
+    position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:1;
+    overflow:hidden;pointer-events:none;
+    opacity:0;transition:opacity 1.5s ease;
+}
+#wp-layer.show{opacity:1;}
+#wp-layer video{
+    position:absolute;top:50%;left:50%;
+    min-width:100%;min-height:100%;
+    width:100vw;height:100vh;
+    transform:translate(-50%,-50%);
+    object-fit:cover;
+    transition:opacity 0.5s ease;
+}
+#wp-layer.dimmed video{opacity:0.12 !important;}
+
+#p-canvas{
+    position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:2;
+    pointer-events:none;transition:opacity 0.8s ease;
+}
+
+.grid-fx{
+    position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:3;
+    background-image:
+        linear-gradient(rgba(0,240,255,0.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,240,255,0.025) 1px,transparent 1px);
+    background-size:50px 50px;pointer-events:none;
+    transition:opacity 0.8s ease;
+}
+
+body.wp-active #p-canvas{opacity:0;}
+body.wp-active .grid-fx{opacity:0;}
+body.wp-active .bg-base{opacity:0;}
+
+#wp-transition{
+    position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:5;
+    background:#050510;opacity:0;pointer-events:none;transition:opacity 0.4s ease;
+}
+#wp-transition.flash{opacity:1;}
+
+.wp-float-btns{
+    position:fixed;bottom:25px;right:25px;z-index:100;
+    display:flex;flex-direction:column;gap:12px;
+}
+.wp-float-btn{
+    width:50px;height:50px;
+    background:rgba(10,10,30,0.7);backdrop-filter:blur(15px);
+    border:1px solid rgba(0,240,255,0.3);border-radius:50%;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:all 0.3s ease;
+}
+.wp-float-btn:hover{border-color:var(--neon-blue);box-shadow:0 0 25px rgba(0,240,255,0.4);transform:scale(1.1);}
+.wp-float-btn:active{transform:scale(0.95);}
+.wp-float-btn svg{width:22px;height:22px;fill:none;stroke:var(--neon-blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+.wp-modal-overlay{
+    position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:200;
+    background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+}
+.wp-modal-overlay.open{display:flex;}
+
+.wp-modal{
+    width:100%;max-width:650px;max-height:85vh;
+    background:rgba(10,10,30,0.9);backdrop-filter:blur(30px);
+    border:1px solid rgba(0,240,255,0.2);border-radius:20px;
+    overflow:hidden;display:flex;flex-direction:column;
+    animation:modalIn .3s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.wp-modal-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 24px;border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.wp-modal-header h2{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--neon-blue);letter-spacing:2px;}
+.wp-modal-close{
+    width:36px;height:36px;background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);border-radius:50%;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:all .3s ease;
+}
+.wp-modal-close:hover{background:rgba(255,0,100,0.2);border-color:rgba(255,0,100,0.5);}
+.wp-modal-close svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;}
+
+.wp-modal-body{padding:20px 24px;overflow-y:auto;flex:1;}
+
+.wp-modal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+
+.wp-modal-item{
+    position:relative;aspect-ratio:16/10;border-radius:12px;
+    border:2px solid rgba(255,255,255,0.08);overflow:hidden;
+    cursor:pointer;transition:all .3s ease;
+}
+.wp-modal-item video{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.wp-modal-item:hover video{transform:scale(1.1);}
+.wp-modal-item:hover{border-color:var(--neon-blue);box-shadow:0 0 20px rgba(0,240,255,0.3);}
+.wp-modal-item.selected{border-color:var(--neon-green);box-shadow:0 0 25px rgba(0,255,136,0.4);}
+.wp-modal-item.selected::after{
+    content:'✓';position:absolute;top:6px;right:6px;
+    width:22px;height:22px;background:var(--neon-green);color:#000;
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:bold;z-index:2;
+}
+.wp-modal-item .wp-modal-name{
+    position:absolute;bottom:0;left:0;right:0;
+    background:linear-gradient(transparent,rgba(0,0,0,0.85));
+    padding:18px 8px 6px;font-size:11px;letter-spacing:1px;
+    color:rgba(255,255,255,0.9);text-align:center;
+}
+
+.wrap{
+    position:relative;z-index:10;
+    width:100%;height:100%;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;padding:30px;
+}
+.hdr{margin-bottom:20px;animation:fadeD .8s ease both;}
+@keyframes fadeD{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+.hdr h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(24px,5vw,40px);font-weight:900;
+    background:linear-gradient(90deg,var(--neon-blue),var(--neon-purple),var(--neon-pink),var(--neon-blue));
+    background-size:300% auto;
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    animation:glowT 4s linear infinite;letter-spacing:3px;
+}
+@keyframes glowT{0%{background-position:0% center}100%{background-position:300% center}}
+.hdr .sub{
+    font-size:clamp(12px,2.5vw,15px);
+    color:rgba(255,255,255,0.4);
+    letter-spacing:5px;text-transform:uppercase;margin-top:5px;
+}
+.hdr-line{
+    width:60%;max-width:280px;height:2px;margin:12px auto 0;
+    background:linear-gradient(90deg,transparent,var(--neon-blue),var(--neon-purple),transparent);
+}
+.card{
+
+    background:var(--glass-bg);
+    backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
+    border:1px solid var(--glass-border);
+    border-radius:20px;padding:30px;
+    position:relative;overflow:hidden;
+    animation:cardIn .7s ease both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+#msgs{
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(18px,4vw,28px);font-weight:700;
+    color:var(--neon-blue);
+    text-shadow:0 0 30px rgba(0,240,255,0.5);
+    animation:pulse 2s ease infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;text-shadow:0 0 30px rgba(0,240,255,0.5)}50%{opacity:.7;text-shadow:0 0 50px rgba(0,240,255,0.8)}}
+.ftr{
+    margin-top:20px;animation:cardIn .7s ease .3s both;
+    background:var(--glass-bg);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--glass-border);
+    border-radius:16px;padding:18px 24px;
+    width:100%;max-width:650px;
+}
+.ftr p{font-size:13px;color:rgba(255,255,255,0.35);line-height:1.8;}
+.ftr a{color:var(--neon-pink);text-decoration:none;transition:all .3s;}
+.ftr a:hover{text-shadow:0 0 12px rgba(255,0,229,0.6);}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--neon-purple);border-radius:3px;}
+
+@media(max-width:700px){
+    .wp-float-btns{bottom:15px;right:15px;}
+    .wp-float-btn{width:44px;height:44px;}
+    .wp-modal-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;}
+    .lang-btns{top:12px;left:12px;}
+}
+
+/* Language Selector */
+.lang-btns{
+    position:fixed;top:20px;left:20px;z-index:100;
+    display:flex;gap:6px;
+}
+.lang-btn{
+    width:38px;height:38px;
+    background:rgba(10,10,30,0.7);backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.1);border-radius:50%;
+    cursor:pointer;font-size:12px;font-weight:700;
+    font-family:'Orbitron',sans-serif;
+    color:rgba(255,255,255,0.7);
+    display:flex;align-items:center;justify-content:center;
+    transition:all .3s ease;opacity:0.6;
+}
+.lang-btn:hover{opacity:1;transform:scale(1.15);}
+.lang-btn.active{
+    opacity:1;border-color:var(--neon-blue);
+    box-shadow:0 0 15px rgba(0,240,255,0.3);
+}
+</style>
+</head>
+<body>
+
+<div class="bg-base"></div>
+<div id="wp-layer"></div>
+<div id="wp-transition"></div>
+<canvas id="p-canvas"></canvas>
+<div class="grid-fx"></div>
+
+<div class="lang-btns">
+    <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+</div>
+
+<div class="wp-float-btns">
+    <button class="wp-float-btn" title="Choose Wallpaper" onclick="openWpModal()">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    </button>
+    <button class="wp-float-btn" title="Next Wallpaper" onclick="cycleWallpaper()">
+        <svg viewBox="0 0 24 24"><path d="M4 4v5h5"/><path d="M20 20v-5h-5"/><path d="M4 9A9 9 0 0 1 20.5 9"/><path d="M20 15A9 9 0 0 1 3.5 15"/></svg>
+    </button>
+</div>
+
+<!-- WALLPAPER MODAL -->
+<div class="wp-modal-overlay" id="wp-modal">
+    <div class="wp-modal">
+        <div class="wp-modal-header">
+            <h2>CHOOSE WALLPAPER</h2>
+            <button class="wp-modal-close" onclick="closeWpModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="wp-modal-body">
+            <div class="wp-modal-grid" id="wp-modal-grid"></div>
+        </div>
+    </div>
+</div>
+
+<div class="wrap">
+    <div class="hdr">
+        <h1>GOLDHEN HOST</h1>
+        <div class="sub">PS4 7.00 - 13.00 FW</div>
+        <div class="hdr-line"></div>
+    </div>
+    <div class="card">
+        <h1 id="msgs">Loading GoldHEN v2.4b18.10... Please Wait</h1>
+    </div>
+    <div class="ftr">
+        <p>Special Thanks to: <a href="https://twitter.com/_AlAzif">@_AlAzif</a> ChendoChap <a href="https://x.com/Kameleonre_">@Kameleonre_</a> SiSTR0 Abc,  Modif by <a href="https://twitter.com/brunexpow">@brunexpow</a> </p>
+    </div>
+</div>
+
+<script>
+// ========== LANGUAGE SYSTEM ==========
+var LANG_KEY = 'ps4_lang';
+var currentLang = localStorage.getItem(LANG_KEY) || 'pt';
+
+var i18n = {
+    pt: {
+        title: 'GOLDHEN HOST',
+        sub: 'PS4 7.00 - 13.00 FW',
+        loading: 'Carregando GoldHEN v2.4b18.10... Aguarde',
+        thanks: 'Agradecimentos especiais a:',
+        wpTitle: 'ESCOLHER WALLPAPER',
+        wpNone: 'Sem Wallpaper',
+        errNotFound: 'Conteúdo não encontrado! - Limpe os dados do navegador e reinstale o cache...',
+        errOnlyPs4: 'Apenas para PS4 com Firmware 7.00 a 13.00',
+        errUnsupported: 'Firmware não suportado: ',
+        errClearCache: 'Limpe os dados do navegador e reinstale o cache...'
+    },
+    en: {
+        title: 'GOLDHEN HOST',
+        sub: 'PS4 7.00 - 13.00 FW',
+        loading: 'Loading GoldHEN v2.4b18.10... Please Wait',
+        thanks: 'Special Thanks to:',
+        wpTitle: 'CHOOSE WALLPAPER',
+        wpNone: 'No Wallpaper',
+        errNotFound: 'Content not Found! - Clear Browser Data and Re-Install Cache...',
+        errOnlyPs4: 'Only for PS4 with Firmware 7.00 to 13.00',
+        errUnsupported: 'Unsupported Firmware: ',
+        errClearCache: 'Clear Browser Data and Re-Install Cache...'
+    },
+    es: {
+        title: 'GOLDHEN HOST',
+        sub: 'PS4 7.00 - 13.00 FW',
+        loading: 'Cargando GoldHEN v2.4b18.10... Espere',
+        thanks: 'Agradecimientos especiales a:',
+        wpTitle: 'ELEGIR WALLPAPER',
+        wpNone: 'Sin Wallpaper',
+        errNotFound: '¡Contenido no encontrado! - Borre los datos del navegador y reinstale la caché...',
+        errOnlyPs4: 'Solo para PS4 con Firmware 7.00 a 13.00',
+        errUnsupported: 'Firmware no soportado: ',
+        errClearCache: 'Borre los datos del navegador y reinstale la caché...'
+    }
+};
+
+function t(key) { return i18n[currentLang][key] || i18n['en'][key] || key; }
+
+function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    applyLang();
+    document.querySelectorAll('.lang-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+}
+
+function applyLang() {
+    var el = document.getElementById('msgs');
+    if (el) el.textContent = t('loading');
+    var h = document.querySelector('.hdr .sub');
+    if (h) h.textContent = t('sub');
+    var th = document.querySelector('.ftr p');
+    if (th) th.innerHTML = t('thanks') + ' <a href="https://twitter.com/_AlAzif">@_AlAzif</a> ChendoChap <a href="https://x.com/Kameleonre_">@Kameleonre_</a> SiSTR0 Abc, Modif by <a href="https://twitter.com/brunexpow">@brunexpow</a>';
+    var mh = document.querySelector('.wp-modal-header h2');
+    if (mh) mh.textContent = t('wpTitle');
+    buildModalGrid();
+}
+
+document.querySelectorAll('.lang-btn').forEach(function(b) {
+    b.classList.toggle('active', b.getAttribute('data-lang') === currentLang);
+});
+
+// ========== WALLPAPER FROM MAIN PAGE ==========
+var WP_KEY = 'ps4_wp_file';
+var WP_BASE = '../wallpapers/';
+var wpList = [
+    { file:'zelda.mp4', name:'Zelda' },
+    { file:'gta-vi.3840x2160.mp4', name:'GTA VI' },
+    { file:'spidermansunset.mp4', name:'Spider-Man' },
+    { file:'a2fda941cf_gta-vi-lucia-jason-relaxing.mp4', name:'GTA Lucia' },
+    { file:'a06a16738e_call-of-duty-ghost-operator.mp4', name:'COD Ghost' },
+    { file:'7d520487dc_bmw-m4-f82-rainy-night-live-wallpaper-wallsflow-com.mp4', name:'BMW Night' },
+    { file:'377ccadfa3_minecraft-sakura-lake-retreat-live-wallpaper-wallsflow-com.mp4', name:'Minecraft' },
+    { file:'1237b113b4_ragnaroks-frozen-paths-wallpaper-wallsflow-com.mp4', name:'Ragnarok' },
+    { file:'fb41bef03e_web-slinger-hero-live-wallpaper-wallsflow-com.mp4', name:'Web Slinger' },
+    { file:'yi-xuan.mp4', name:'Yi Xuan' },
+    { file:'', name:'No Wallpaper' }
+];
+var currentFile = localStorage.getItem(WP_KEY) || '';
+
+function applyWallpaper() {
+    var el = document.getElementById('wp-layer');
+    el.innerHTML = '';
+    if (currentFile) {
+        var vid = document.createElement('video');
+        vid.src = WP_BASE + currentFile;
+        vid.muted = true; vid.loop = true;
+        vid.autoplay = true; vid.playsInline = true;
+        el.appendChild(vid);
+        el.classList.add('show');
+        document.body.classList.add('wp-active');
+    } else {
+        el.classList.remove('show');
+        document.body.classList.remove('wp-active');
+    }
+}
+
+function setWallpaper(file) {
+    var transition = document.getElementById('wp-transition');
+    transition.classList.add('flash');
+    setTimeout(function() {
+        currentFile = file;
+        localStorage.setItem(WP_KEY, file);
+        applyWallpaper();
+        buildModalGrid();
+        setTimeout(function() { transition.classList.remove('flash'); }, 100);
+    }, 400);
+}
+
+function cycleWallpaper() {
+    var videos = wpList.filter(function(w) { return w.file; });
+    var idx = -1;
+    for (var i = 0; i < videos.length; i++) {
+        if (videos[i].file === currentFile) { idx = i; break; }
+    }
+    setWallpaper(videos[(idx + 1) % videos.length].file);
+}
+
+// ========== WP MODAL ==========
+function openWpModal() {
+    document.getElementById('wp-modal').classList.add('open');
+    document.getElementById('wp-layer').classList.add('dimmed');
+    buildModalGrid();
+}
+
+function closeWpModal() {
+    document.getElementById('wp-modal').classList.remove('open');
+    document.getElementById('wp-layer').classList.remove('dimmed');
+}
+
+function buildModalGrid() {
+    var grid = document.getElementById('wp-modal-grid');
+    grid.innerHTML = '';
+    wpList.forEach(function(wp) {
+        var div = document.createElement('div');
+        div.className = 'wp-modal-item' + (currentFile === wp.file ? ' selected' : '');
+        if (wp.file) {
+            var vid = document.createElement('video');
+            vid.src = WP_BASE + wp.file;
+            vid.muted = true; vid.loop = true; vid.autoplay = true;
+            vid.playsInline = true; vid.preload = 'metadata';
+            div.appendChild(vid);
+        } else {
+            div.style.background = '#111';
+            div.style.display = 'flex';
+            div.style.alignItems = 'center';
+            div.style.justifyContent = 'center';
+            div.innerHTML = '<span style="color:#555;font-size:12px">' + t('wpNone') + '</span>';
+        }
+        var label = document.createElement('div');
+        label.className = 'wp-modal-name';
+        label.textContent = wp.name;
+        div.appendChild(label);
+        div.onclick = function() {
+            setWallpaper(wp.file);
+        };
+        grid.appendChild(div);
+    });
+}
+
+document.getElementById('wp-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeWpModal();
+});
+
+applyWallpaper();
+
+// ========== JAILBREAK LOGIC - DO NOT MODIFY ==========
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+
+function onScriptError() {
+    msgs.innerHTML = t('errNotFound');
+}
+
+if (!isPS4) {
+    document.addEventListener("DOMContentLoaded", function() {
+        msgs.innerHTML = t('errOnlyPs4');
+    });
+} else {
+    if (window.applicationCache.status == '0') {
+        if (fwNum >= 7.00 && fwNum <= 8.52) {
+            window.location.replace("cache700.html");
+        } else if (fwNum >= 9.00 && fwNum <= 9.60) {
+            window.location.replace("cache900.html");
+        } else if (fwNum >= 10.00 && fwNum <= 11.02) {
+            window.location.replace("cachecss.html");
+        } else if (fwNum >= 11.50 && fwNum <= 13.00) {
+            window.location.replace("cacheslopkit.html");
+        } else {
+            document.addEventListener("DOMContentLoaded", function() {
+                msgs.innerHTML = t('errUnsupported') + '<span style="color: red;">' + fwVersion + '</span>';
+            });
+        }
+    } else {
+        if (fwNum >= 7.00 && fwNum <= 8.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "700/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 9.00 && fwNum <= 9.60) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "900/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 10.00 && fwNum <= 11.02) {
+            var script = document.createElement('script');
+            script.src = "css/main.js";
+            script.onerror = onScriptError;
+            script.onload = function () {
+                setTimeout(function () { doJb(); }, 500);
+            };
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 11.50 && fwNum <= 12.02) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "slopkit/chain_lapse.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 12.50 && fwNum <= 13.00) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "slopkit/chain_poops.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+    }
+}
+// ========== END JAILBREAK LOGIC ==========
+
+// ========== PARTICLES ==========
+(function(){
+    var c=document.getElementById('p-canvas');
+    var ctx=c.getContext('2d');
+    var w,h,pts=[];
+    function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;}
+    resize();window.addEventListener('resize',resize);
+    function Pt(){this.x=Math.random()*w;this.y=Math.random()*h;this.vx=(Math.random()-0.5)*0.35;this.vy=(Math.random()-0.5)*0.35;this.r=Math.random()*1.8+0.4;this.a=Math.random()*0.4+0.1;}
+    for(var i=0;i<50;i++)pts.push(new Pt());
+    function draw(){
+        ctx.clearRect(0,0,w,h);
+        for(var i=0;i<pts.length;i++){
+            var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+            if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+            ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+            ctx.fillStyle='rgba(0,240,255,'+p.a+')';ctx.fill();
+            for(var j=i+1;j<pts.length;j++){
+                var dx=p.x-pts[j].x,dy=p.y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+                if(d<100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle='rgba(0,240,255,'+(0.06*(1-d/100))+')';ctx.lineWidth=0.4;ctx.stroke();}
+            }
+        }
+        requestAnimationFrame(draw);
+    }
+    draw();
+})();
+</script>
+</body>
+</html>
